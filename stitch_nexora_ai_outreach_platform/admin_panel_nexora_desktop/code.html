@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexora AI Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-fixed": "#380d00",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001848",
+                        "inverse-on-surface": "#f0f1f3",
+                        "secondary-fixed-dim": "#b1c6ff",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "on-surface-variant": "#434654",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "primary": "#003d9b",
+                        "secondary-fixed": "#d9e2ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f4f6",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed": "#001946",
+                        "on-tertiary-container": "#ffc6b2",
+                        "tertiary": "#7b2600",
+                        "on-secondary-fixed-variant": "#00419d",
+                        "surface": "#f8f9fb",
+                        "surface-bright": "#f8f9fb",
+                        "surface-variant": "#e1e2e4",
+                        "surface-tint": "#0c56d0",
+                        "surface-container": "#edeef0",
+                        "secondary": "#285ab9",
+                        "surface-container-high": "#e7e8ea",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#c4d2ff",
+                        "outline": "#737685",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fb",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-dim": "#d9dadc",
+                        "tertiary-container": "#a33500",
+                        "on-tertiary-fixed-variant": "#812800",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "on-secondary-container": "#003179",
+                        "primary-container": "#0052cc",
+                        "secondary-container": "#709bfe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-tablet": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "container-max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .raised-card { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+        .overlay-card { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #DFE1E6; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="w-[260px] h-screen fixed left-0 top-0 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant flex flex-col h-full py-8 z-50">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary dark:text-primary-fixed">Nexora AI</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Growth Suite</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<!-- Active Tab: Overview (Closest match to Admin intent in JSON) -->
+<a class="flex items-center gap-4 px-6 py-3 text-primary dark:text-primary-fixed font-bold border-l-4 border-primary dark:border-primary-fixed bg-secondary-container/10 transition-all duration-200 ease-in-out cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-high transition-all duration-200 ease-in-out cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md">Lead Search</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-high transition-all duration-200 ease-in-out cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-label-md text-label-md">Campaigns</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-high transition-all duration-200 ease-in-out cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-md text-label-md">AI Editor</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-high transition-all duration-200 ease-in-out cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md">Automations</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-high transition-all duration-200 ease-in-out cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary-container text-white font-label-md text-label-md py-3 rounded-xl mb-6 hover:bg-opacity-90 transition-all active:scale-95">
+                Upgrade Plan
+            </button>
+<div class="flex flex-col gap-1 border-t border-outline-variant pt-6">
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Log Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-[260px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full h-16 bg-surface-container-lowest dark:bg-on-surface border-b border-outline-variant flex justify-between items-center px-margin-desktop sticky top-0 z-40">
+<div class="flex items-center gap-8 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container border-none rounded-lg focus:ring-2 focus:ring-primary text-body-sm font-body-sm outline-none" placeholder="Search resources, campaigns..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="bg-primary text-white px-6 py-2 rounded-lg font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all">
+                    Create Campaign
+                </button>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container rounded-full transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container rounded-full transition-colors" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:scale-95 transition-transform">
+<img alt="User profile" data-alt="A professional headshot of a modern executive in a clean-lit office environment. The subject is wearing a tailored navy blazer and has a confident, welcoming expression. The background is softly blurred with hints of glass and modern architecture, maintaining a corporate light-mode aesthetic with bright, natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5O_0B8iRzZNaR5NYwaD2GRHN-16ca_PIXl3WKeMDnQHZ4zwsDZ0L6GycJdCcEye5BYCavy9CxMihjILRvLSOI7SYukHgCat82IMUipVDhwLoPUwnBgLQqHt5I2AqgoPBlfhRA1oeS3irW7aoq3ChtAKVXbIoYzinkuz2PkKxZ4vSKSaUnBZu7V8DfsMYWO8tlU5uE-4XrdBcwXNe_2mw9BzXI1A1jHyN5leAMoMimsup-DMRbkqm_msKymRqnDyawS2jxxcQekPvK"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-desktop max-w-container-max-width mx-auto w-full space-y-gutter">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Admin Dashboard</h2>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1">Real-time platform oversight and analytics overview.</p>
+</div>
+<div class="flex gap-3">
+<div class="bg-surface-container-lowest raised-card rounded-lg px-4 py-2 border border-outline-variant flex items-center gap-2 cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Last 30 Days</span>
+<span class="material-symbols-outlined text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Bento Analytics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Main Activity Chart Card -->
+<div class="md:col-span-3 raised-card bg-surface-container-lowest rounded-xl p-6 border border-outline-variant">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-headline-sm text-headline-sm">Platform Growth</h3>
+<p class="text-body-sm text-on-surface-variant">Active users vs Campaign completions</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-label-sm font-label-sm">Users</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="text-label-sm font-label-sm">Campaigns</span>
+</div>
+</div>
+</div>
+<!-- Mock Chart Visualization -->
+<div class="h-[240px] w-full flex items-end gap-3 px-2">
+<div class="flex-1 bg-surface-container-high rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 40%">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 rounded-t-lg" style="height: 60%"></div>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 60%">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 rounded-t-lg" style="height: 45%"></div>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 55%">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 rounded-t-lg" style="height: 70%"></div>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 85%">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 rounded-t-lg" style="height: 50%"></div>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 70%">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 rounded-t-lg" style="height: 80%"></div>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 95%">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 rounded-t-lg" style="height: 65%"></div>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 75%">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 rounded-t-lg" style="height: 55%"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2 text-label-sm font-label-sm text-outline">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+<!-- Secondary Metric Cards Stack -->
+<div class="flex flex-col gap-gutter">
+<div class="raised-card bg-primary text-white rounded-xl p-6 transition-all hover:scale-[1.02] cursor-pointer">
+<span class="material-symbols-outlined text-[32px] mb-4" data-icon="groups">groups</span>
+<h4 class="text-on-primary-container text-label-md font-label-md uppercase tracking-wider">Total Users</h4>
+<div class="text-headline-lg font-headline-lg mt-2">12,482</div>
+<div class="flex items-center gap-1 text-on-primary-container text-body-sm mt-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span>12% from last month</span>
+</div>
+</div>
+<div class="raised-card bg-surface-container-lowest rounded-xl p-6 border border-outline-variant transition-all hover:scale-[1.02] cursor-pointer">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-4" data-icon="monetization_on">monetization_on</span>
+<h4 class="text-on-surface-variant text-label-md font-label-md uppercase tracking-wider">Revenue</h4>
+<div class="text-headline-lg font-headline-lg mt-2">$42,900</div>
+<div class="flex items-center gap-1 text-primary text-body-sm mt-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span>8.4% increase</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Lower Section: Table & Logs -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- User Management Table -->
+<div class="lg:col-span-2 raised-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm">User Management</h3>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors border border-outline-variant">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant" data-icon="filter_list">filter_list</span>
+</button>
+<button class="bg-surface-container-low text-primary px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">
+                                View All
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Name</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Email</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Role</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Status</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary font-bold text-xs">JD</div>
+<span class="font-body-md text-body-md font-semibold">Jane Doe</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">jane.doe@nexora.ai</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-primary/10 text-primary rounded text-[11px] font-bold uppercase tracking-wider">Admin</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-body-sm font-body-sm">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors" data-icon="more_vert">more_vert</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary font-bold text-xs">MK</div>
+<span class="font-body-md text-body-md font-semibold">Marcus Kane</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">m.kane@nexus.io</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant rounded text-[11px] font-bold uppercase tracking-wider">Manager</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-body-sm font-body-sm">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors" data-icon="more_vert">more_vert</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary font-bold text-xs">AL</div>
+<span class="font-body-md text-body-md font-semibold">Alicia Low</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">alicia.l@growth.com</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant rounded text-[11px] font-bold uppercase tracking-wider">User</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-orange-400"></div>
+<span class="text-body-sm font-body-sm">Idle</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors" data-icon="more_vert">more_vert</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary font-bold text-xs">RL</div>
+<span class="font-body-md text-body-md font-semibold">Rick Lawson</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">ricky@lawson.co</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant rounded text-[11px] font-bold uppercase tracking-wider">User</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-body-sm font-body-sm">Suspended</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors" data-icon="more_vert">more_vert</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- System Logs Feed -->
+<div class="raised-card bg-surface-container-lowest rounded-xl border border-outline-variant flex flex-col">
+<div class="px-6 py-5 border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm">System Logs</h3>
+</div>
+<div class="p-6 flex-1 space-y-6 overflow-y-auto max-h-[400px]">
+<div class="flex gap-4 group">
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="info">info</span>
+</div>
+<div class="flex-1">
+<p class="text-body-sm font-semibold">Campaign "Winter Outreach" launched</p>
+<p class="text-body-sm text-on-surface-variant mt-0.5">By Administrator Jane Doe</p>
+<span class="text-[11px] text-outline font-medium">2 mins ago</span>
+</div>
+</div>
+<div class="flex gap-4 group">
+<div class="mt-1">
+<span class="material-symbols-outlined text-error text-[20px]" data-icon="warning">warning</span>
+</div>
+<div class="flex-1">
+<p class="text-body-sm font-semibold">Failed login attempt</p>
+<p class="text-body-sm text-on-surface-variant mt-0.5">IP: 192.168.1.104 (Singapore)</p>
+<span class="text-[11px] text-outline font-medium">15 mins ago</span>
+</div>
+</div>
+<div class="flex gap-4 group">
+<div class="mt-1">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="sync">sync</span>
+</div>
+<div class="flex-1">
+<p class="text-body-sm font-semibold">CRM Database synchronized</p>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Automated process completed</p>
+<span class="text-[11px] text-outline font-medium">1 hour ago</span>
+</div>
+</div>
+<div class="flex gap-4 group">
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="person_add">person_add</span>
+</div>
+<div class="flex-1">
+<p class="text-body-sm font-semibold">New user registration</p>
+<p class="text-body-sm text-on-surface-variant mt-0.5">User: Rick Lawson (Free Plan)</p>
+<span class="text-[11px] text-outline font-medium">3 hours ago</span>
+</div>
+</div>
+<div class="flex gap-4 group">
+<div class="mt-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="settings">settings</span>
+</div>
+<div class="flex-1">
+<p class="text-body-sm font-semibold">API Settings updated</p>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Endpoint version 2.4 enabled</p>
+<span class="text-[11px] text-outline font-medium">5 hours ago</span>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<button class="w-full text-center text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors py-1">
+                            Export Logs
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

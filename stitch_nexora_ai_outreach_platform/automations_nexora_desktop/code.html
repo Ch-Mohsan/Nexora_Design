@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexora AI - Follow-Up Automation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-fixed": "#380d00",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001848",
+                        "inverse-on-surface": "#f0f1f3",
+                        "secondary-fixed-dim": "#b1c6ff",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "on-surface-variant": "#434654",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "primary": "#003d9b",
+                        "secondary-fixed": "#d9e2ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f4f6",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed": "#001946",
+                        "on-tertiary-container": "#ffc6b2",
+                        "tertiary": "#7b2600",
+                        "on-secondary-fixed-variant": "#00419d",
+                        "surface": "#f8f9fb",
+                        "surface-bright": "#f8f9fb",
+                        "surface-variant": "#e1e2e4",
+                        "surface-tint": "#0c56d0",
+                        "surface-container": "#edeef0",
+                        "secondary": "#285ab9",
+                        "surface-container-high": "#e7e8ea",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#c4d2ff",
+                        "outline": "#737685",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fb",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-dim": "#d9dadc",
+                        "tertiary-container": "#a33500",
+                        "on-tertiary-fixed-variant": "#812800",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "on-secondary-container": "#003179",
+                        "primary-container": "#0052cc",
+                        "secondary-container": "#709bfe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-tablet": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "container-max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .raised-card { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+        .overlay-shadow { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- SideNavBar -->
+<aside class="w-[260px] h-screen fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col h-full py-8 z-50">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary">Nexora AI</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Growth Suite</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow">
+<ul class="space-y-1">
+<li class="px-4">
+<a class="flex items-center gap-3 px-4 py-3 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                        Overview
+                    </a>
+</li>
+<li class="px-4">
+<a class="flex items-center gap-3 px-4 py-3 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">search</span>
+                        Lead Search
+                    </a>
+</li>
+<li class="px-4">
+<a class="flex items-center gap-3 px-4 py-3 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">rocket_launch</span>
+                        Campaigns
+                    </a>
+</li>
+<li class="px-4">
+<a class="flex items-center gap-3 px-4 py-3 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+                        AI Editor
+                    </a>
+</li>
+<li class="px-4">
+<a class="flex items-center gap-3 px-4 py-3 font-label-md text-label-md text-primary font-bold border-l-4 border-primary bg-secondary-container/10 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                        Automations
+                    </a>
+</li>
+<li class="px-4">
+<a class="flex items-center gap-3 px-4 py-3 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+                        Analytics
+                    </a>
+</li>
+</ul>
+</nav>
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full py-3 bg-primary text-on-primary font-label-md text-label-md rounded-xl hover:bg-primary/90 transition-colors shadow-sm">
+                Upgrade Plan
+            </button>
+<ul class="pt-4 border-t border-outline-variant space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+                        Help Center
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-error transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+                        Log Out
+                    </a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-[260px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest h-16 flex justify-between items-center px-margin-desktop w-full sticky top-0 z-40 border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Automations</h2>
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-on-surface-variant group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary/20 w-64 text-body-sm" placeholder="Search sequences..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<button class="px-6 py-2 bg-primary-container text-white rounded-full font-label-md text-label-md hover:bg-primary transition-colors shadow-sm active:scale-95">
+                    Create Campaign
+                </button>
+<div class="w-10 h-10 rounded-full border-2 border-primary/20 p-0.5">
+<img alt="User profile" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFP4hwCo6eOJNr5fcscqxCPbDumGPJGo6_qb-c1zbomwFoRj25zh8s420Zjfrza7VNkNXAW19rew_UJhb2Pscdgvxr8pczIDTZvrpiJhKorguTgqbc2oHBAsRncJEjhK1BRPpO3ao3phK2hA0pNNsVUrVAWcsUzAqq_RuZniid34Mc2a8Cvw_KiE353d2oC6mSoYxQOwniutUF1y23aqvZWpzsQG4nLOkEYzwY9SVjIYtACRk_aXrkw4gQGIt83ii2wWwe1EGgUIqX"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<section class="p-margin-desktop max-w-[1440px]">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex items-center gap-2 mb-2 text-label-sm font-label-sm text-on-surface-variant">
+<span>Campaigns</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Follow-Up Sequence: Q4 Enterprise Outreach</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg">Follow-Up Automation</h1>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-white border border-outline-variant text-on-surface font-label-md text-label-md rounded-xl hover:bg-surface-container transition-all raised-card">
+<span class="material-symbols-outlined">play_arrow</span>
+                        Resume All
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-primary text-on-primary font-label-md text-label-md rounded-xl hover:bg-primary/90 transition-all raised-card">
+<span class="material-symbols-outlined">save</span>
+                        Save Changes
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Timing Controls Card -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<div class="bg-white rounded-xl raised-card p-6 border border-outline-variant">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-sm text-headline-sm">Sequence Logic</h3>
+<span class="material-symbols-outlined text-primary">auto_mode</span>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block font-label-md text-label-md mb-2 text-on-surface-variant">Trigger Condition</label>
+<select class="w-full border-outline-variant rounded-lg font-body-sm focus:ring-primary focus:border-primary">
+<option>No response after 48 hours</option>
+<option>Email opened but not clicked</option>
+<option>Immediate after lead capture</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md mb-2 text-on-surface-variant">Follow-up Frequency</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-3 bg-secondary-container/10 border-2 border-primary text-primary rounded-xl text-center">
+<div class="text-[10px] font-bold uppercase tracking-wider mb-1">Standard</div>
+<div class="text-body-md font-bold">Every 3 Days</div>
+</button>
+<button class="py-3 bg-white border border-outline-variant text-on-surface-variant rounded-xl text-center hover:bg-surface-container transition-colors">
+<div class="text-[10px] font-bold uppercase tracking-wider mb-1">Aggressive</div>
+<div class="text-body-md font-bold">Every 24 Hours</div>
+</button>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md">Sending Windows</span>
+<button class="text-primary text-label-sm font-bold">Edit Schedule</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-label-sm font-medium">Mon - Fri</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-label-sm font-medium">9:00 AM - 5:00 PM</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-label-sm font-medium">EST (GMT-5)</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl raised-card p-6 border border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm mb-4">Performance Snapshot</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-body-sm text-on-surface-variant">Response Rate</span>
+<span class="text-body-md font-bold text-primary">24.8%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[24.8%]"></div>
+</div>
+<div class="flex justify-between items-center pt-2">
+<span class="text-body-sm text-on-surface-variant">Success conversion</span>
+<span class="text-body-md font-bold text-secondary">12.3%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Scheduling Interface -->
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-white rounded-xl raised-card border border-outline-variant h-full">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm">Automation Pipeline</h3>
+<div class="flex gap-2">
+<span class="flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-primary rounded-full text-label-sm font-bold">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+                                    Active Sequence
+                                </span>
+</div>
+</div>
+<div class="p-6">
+<div class="relative pl-8 space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant">
+<!-- Step 1 -->
+<div class="relative">
+<div class="absolute -left-[30px] top-1 w-6 h-6 bg-primary-container text-white rounded-full flex items-center justify-center text-[12px] font-bold z-10">1</div>
+<div class="flex flex-col md:flex-row gap-6 bg-surface-container-low p-5 rounded-xl border border-outline-variant/50">
+<div class="flex-grow">
+<div class="flex items-center gap-3 mb-2">
+<span class="font-headline-sm text-headline-sm text-sm">Initial Outreach</span>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-[10px] font-bold uppercase tracking-wider">Completed</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-4">Personalized introduction with dynamic case study attachment.</p>
+<div class="flex gap-4 text-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">mail</span> 1.2k Sent</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">visibility</span> 89% Open</span>
+</div>
+</div>
+<div class="flex items-center gap-2 md:border-l border-outline-variant md:pl-6">
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Sent On</p>
+<p class="text-body-sm font-bold">Oct 12, 2023</p>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative">
+<div class="absolute -left-[30px] top-1 w-6 h-6 bg-primary rounded-full flex items-center justify-center text-[12px] font-bold z-10 shadow-sm">2</div>
+<div class="flex flex-col md:flex-row gap-6 bg-white p-5 rounded-xl border-2 border-primary shadow-sm ring-4 ring-primary/5">
+<div class="flex-grow">
+<div class="flex items-center gap-3 mb-2">
+<span class="font-headline-sm text-headline-sm text-sm">Value Add Bump</span>
+<span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-4">Focus on ROI benefits and testimonial evidence.</p>
+<div class="flex items-center gap-3">
+<input class="border-outline-variant rounded-lg text-body-sm p-2 focus:ring-primary focus:border-primary" type="date" value="2023-10-15"/>
+<input class="border-outline-variant rounded-lg text-body-sm p-2 focus:ring-primary focus:border-primary" type="time" value="09:30"/>
+</div>
+</div>
+<div class="flex items-center gap-2 md:border-l border-outline-variant md:pl-6">
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Scheduled</p>
+<p class="text-body-sm font-bold text-primary">Tomorrow</p>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined">edit</span></button>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative opacity-60">
+<div class="absolute -left-[30px] top-1 w-6 h-6 bg-surface-dim text-on-surface-variant rounded-full flex items-center justify-center text-[12px] font-bold z-10">3</div>
+<div class="flex flex-col md:flex-row gap-6 bg-surface-container-lowest p-5 rounded-xl border border-outline-variant border-dashed">
+<div class="flex-grow">
+<div class="flex items-center gap-3 mb-2">
+<span class="font-headline-sm text-headline-sm text-sm">Final Touchpoint</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant rounded text-[10px] font-bold uppercase tracking-wider">Pending</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Low-friction request for feedback or a 5-min call.</p>
+</div>
+<div class="flex items-center md:border-l border-outline-variant md:pl-6">
+<button class="flex items-center gap-2 text-primary font-bold text-label-md">
+<span class="material-symbols-outlined">add</span>
+                                                Setup
+                                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- History Table Section -->
+<div class="col-span-12">
+<div class="bg-white rounded-xl raised-card border border-outline-variant overflow-hidden">
+<div class="px-6 py-5 flex justify-between items-center border-b border-outline-variant">
+<div>
+<h3 class="font-headline-sm text-headline-sm">Activity History</h3>
+<p class="text-body-sm text-on-surface-variant">Live feed of individual follow-up statuses</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined">filter_list</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined">download</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Lead Contact</th>
+<th class="px-6 py-4">Current Step</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Last Activity</th>
+<th class="px-6 py-4">Result</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-primary flex items-center justify-center font-bold text-[12px]">JS</div>
+<div>
+<div class="text-body-sm font-bold">Jonathan Smith</div>
+<div class="text-[12px] text-on-surface-variant">Acme Corp</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-sm font-medium">Value Add Bump</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-secondary font-bold text-[12px]">
+<span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+                                                Pending Send
+                                            </span>
+</td>
+<td class="px-6 py-4 text-body-sm">Oct 14, 02:45 PM</td>
+<td class="px-6 py-4 text-body-sm">—</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center font-bold text-[12px]">LW</div>
+<div>
+<div class="text-body-sm font-bold">Linda Wu</div>
+<div class="text-[12px] text-on-surface-variant">Global Tech</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-sm font-medium">Initial Outreach</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-green-600 font-bold text-[12px]">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                                Delivered
+                                            </span>
+</td>
+<td class="px-6 py-4 text-body-sm">Oct 13, 11:20 AM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold">OPENED (2x)</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-bold text-[12px]">RK</div>
+<div>
+<div class="text-body-sm font-bold">Robert King</div>
+<div class="text-[12px] text-on-surface-variant">Stellar Solutions</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-sm font-medium">Final Touchpoint</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-error font-bold text-[12px]">
+<span class="material-symbols-outlined text-[16px]">pause_circle</span>
+                                                Paused
+                                            </span>
+</td>
+<td class="px-6 py-4 text-body-sm">Oct 12, 09:15 AM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-error-container text-on-error-container rounded text-[10px] font-bold uppercase">Replied</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer / Bottom Spacer -->
+<footer class="mt-auto py-8 border-t border-outline-variant bg-surface px-margin-desktop">
+<div class="flex justify-between items-center text-label-sm text-on-surface-variant">
+<p>© 2024 Nexora AI Growth Suite. All sequences encrypted and optimized by AI.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB - suppressed on this detailed automation screen per rules -->
+</body></html>

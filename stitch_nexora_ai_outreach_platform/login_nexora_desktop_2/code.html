@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexora AI - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#2e3132",
+            "on-tertiary-fixed": "#380d00",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#001848",
+            "inverse-on-surface": "#f0f1f3",
+            "secondary-fixed-dim": "#b1c6ff",
+            "surface-container-highest": "#e1e2e4",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c3c6d6",
+            "on-surface-variant": "#434654",
+            "on-surface": "#191c1e",
+            "tertiary-fixed": "#ffdbcf",
+            "on-primary-fixed-variant": "#0040a2",
+            "primary": "#003d9b",
+            "secondary-fixed": "#d9e2ff",
+            "primary-fixed-dim": "#b2c5ff",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#f3f4f6",
+            "on-background": "#191c1e",
+            "on-secondary-fixed": "#001946",
+            "on-tertiary-container": "#ffc6b2",
+            "tertiary": "#7b2600",
+            "on-secondary-fixed-variant": "#00419d",
+            "surface": "#f8f9fb",
+            "surface-bright": "#f8f9fb",
+            "surface-variant": "#e1e2e4",
+            "surface-tint": "#0c56d0",
+            "surface-container": "#edeef0",
+            "secondary": "#285ab9",
+            "surface-container-high": "#e7e8ea",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#c4d2ff",
+            "outline": "#737685",
+            "error": "#ba1a1a",
+            "primary-fixed": "#dae2ff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f8f9fb",
+            "on-error": "#ffffff",
+            "inverse-primary": "#b2c5ff",
+            "surface-dim": "#d9dadc",
+            "tertiary-container": "#a33500",
+            "on-tertiary-fixed-variant": "#812800",
+            "tertiary-fixed-dim": "#ffb59b",
+            "on-secondary-container": "#003179",
+            "primary-container": "#0052cc",
+            "secondary-container": "#709bfe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "24px",
+            "margin-tablet": "24px",
+            "margin-mobile": "16px",
+            "unit": "4px",
+            "margin-desktop": "32px",
+            "container-max-width": "1440px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9fb;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .input-halo:focus-within {
+      box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center justify-center p-margin-mobile md:p-margin-desktop">
+<!-- Main Login Container -->
+<main class="w-full max-w-[480px] flex flex-col gap-8">
+<!-- Branding Section -->
+<div class="flex flex-col items-center gap-2">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[32px]" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Nexora AI</h1>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">The next generation of growth intelligence</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest card-shadow rounded-xl p-8 border border-outline-variant flex flex-col gap-6">
+<!-- Card Header -->
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Welcome back</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enter your credentials to access your workspace</p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-5" onsubmit="return false;">
+<!-- Email Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="email">Email Address</label>
+<div class="relative flex items-center group input-halo rounded-lg">
+<span class="material-symbols-outlined absolute left-3 text-outline group-focus-within:text-primary transition-colors" data-icon="mail">mail</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 transition-all outline-none" id="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary hover:underline transition-all" href="#">Forgot password?</a>
+</div>
+<div class="relative flex items-center group input-halo rounded-lg">
+<span class="material-symbols-outlined absolute left-3 text-outline group-focus-within:text-primary transition-colors" data-icon="lock">lock</span>
+<input class="w-full pl-10 pr-12 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 transition-all outline-none" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 text-outline hover:text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me & Policy -->
+<div class="flex items-center gap-2">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" id="remember" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="remember">Keep me logged in for 30 days</label>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-primary-container text-white font-label-md text-label-md py-4 rounded-lg hover:bg-primary transition-all active:scale-[0.98] cursor-pointer shadow-sm">
+          Login to Dashboard
+        </button>
+</form>
+<!-- Divider -->
+<div class="flex items-center gap-4">
+<div class="h-[1px] bg-outline-variant flex-1"></div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest">or continue with</span>
+<div class="h-[1px] bg-outline-variant flex-1"></div>
+</div>
+<!-- Social Login -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 border border-outline-variant py-3 rounded-lg hover:bg-surface-container transition-all active:scale-[0.98]">
+<img alt="Google Logo" class="w-5 h-5" data-alt="The official Google multicolored 'G' logo presented in a crisp, clean vector style against a transparent background. The colors are vibrant and saturated, representing the modern tech aesthetic. The lighting is flat and even, characteristic of corporate branding assets used in professional SaaS interfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBon0fAEU2_bFJvRcN_4lAwqv9T6xEZThkBuZVrOP_7U4lSk-cE66saAVqdjZ6i8w1RMkzAS9Nj5TebNKwSVU_8m0vIvaUurP1DAojnw6Kfbp1zsk9z8-loWjCw6GTtrNC_78RY_fEtrgy_1dkBvlXuYvmnnhaHxzzr0bVZvochjilmXqdytrVdDRw9YXbFFxfS3aLgpcD7BnrBmG18dTijMopGSIGC3bNcdjcmkCfohjWyt72M2BzBhiZOFk_E1AQ53DfHCUtDNd5"/>
+<span class="font-label-md text-label-md text-on-surface">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 border border-outline-variant py-3 rounded-lg hover:bg-surface-container transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-on-surface" data-icon="terminal">terminal</span>
+<span class="font-label-md text-label-md text-on-surface">SSO</span>
+</button>
+</div>
+</div>
+<!-- Footer Links -->
+<div class="flex justify-center items-center gap-2">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Don't have an account yet?</p>
+<a class="font-label-md text-label-md text-primary font-bold hover:underline transition-all" href="#">Register for free</a>
+</div>
+<!-- Social Proof / Contextual Image (Bento-style element) -->
+<div class="hidden md:flex mt-4 bg-secondary-container/10 border border-secondary-container/20 rounded-xl p-6 items-center gap-6">
+<div class="flex-shrink-0">
+<img class="w-12 h-12 rounded-full border-2 border-white object-cover" data-alt="A professional headshot of a female executive in her early 40s smiling warmly at the camera. She is in a bright, modern office with soft-focus glass partitions and green plants in the background. The lighting is natural and flattering, emphasizing a mood of success and professional confidence. The overall aesthetic is clean, corporate, and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAykHIY1y_7gmbYQqX3mGfZaUUDN9zM4tS8jQ38IuFOG5q1rp-WFd6mosz9WHdDqBO3LKFJeM3K0lQ9LbPT5wyh8m7ifj3tdyhK4xPOHHoGBJA6J9_E9E6TPGwmkL7P2bUeVEllaRZVP3iTWK_6xyFZ2Rf4t920oUoT1uIaPRoZXs8jJfzwyxVI-fBd-NGYWaBCR2nblD1tHCjq40xMHvjGKAoDrE_Oh_dfld-gdfWvAX5hsPmoV03psQZud-T1P-XdLDDp6TOjPDF"/>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">"Nexora AI has transformed how our sales team identifies high-intent leads. It's an indispensable part of our daily workflow."</p>
+<p class="font-label-sm text-label-sm text-on-surface mt-1">— Sarah Jenkins, VP of Growth at TechFlow</p>
+</div>
+</div>
+</main>
+<!-- Background Decorative Elements -->
+<div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-5%] left-[-5%] w-[30%] h-[30%] bg-secondary-container/10 rounded-full blur-[100px]"></div>
+</div>
+</body></html>

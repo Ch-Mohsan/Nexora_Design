@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexora AI | Lead Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-fixed": "#380d00",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001848",
+                        "inverse-on-surface": "#f0f1f3",
+                        "secondary-fixed-dim": "#b1c6ff",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "on-surface-variant": "#434654",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "primary": "#003d9b",
+                        "secondary-fixed": "#d9e2ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f4f6",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed": "#001946",
+                        "on-tertiary-container": "#ffc6b2",
+                        "tertiary": "#7b2600",
+                        "on-secondary-fixed-variant": "#00419d",
+                        "surface": "#f8f9fb",
+                        "surface-bright": "#f8f9fb",
+                        "surface-variant": "#e1e2e4",
+                        "surface-tint": "#0c56d0",
+                        "surface-container": "#edeef0",
+                        "secondary": "#285ab9",
+                        "surface-container-high": "#e7e8ea",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#c4d2ff",
+                        "outline": "#737685",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fb",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-dim": "#d9dadc",
+                        "tertiary-container": "#a33500",
+                        "on-tertiary-fixed-variant": "#812800",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "on-secondary-container": "#003179",
+                        "primary-container": "#0052cc",
+                        "secondary-container": "#709bfe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-tablet": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "container-max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active-pill {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 24px;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen fixed left-0 top-0 w-[260px] bg-surface-container-low border-r border-outline-variant py-8 z-50">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="rocket_launch" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary">Nexora AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Growth Suite</p>
+</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="group flex items-center px-4 py-3 text-on-surface-variant font-label-md text-label-md hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="group relative flex items-center px-4 py-3 text-primary font-bold bg-secondary-container/10 border-l-4 border-primary font-label-md text-label-md transition-all rounded-r-lg" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+                Lead Search
+            </a>
+<a class="group flex items-center px-4 py-3 text-on-surface-variant font-label-md text-label-md hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="rocket_launch">rocket_launch</span>
+                Campaigns
+            </a>
+<a class="group flex items-center px-4 py-3 text-on-surface-variant font-label-md text-label-md hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="smart_toy">smart_toy</span>
+                AI Editor
+            </a>
+<a class="group flex items-center px-4 py-3 text-on-surface-variant font-label-md text-label-md hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="schedule">schedule</span>
+                Automations
+            </a>
+<a class="group flex items-center px-4 py-3 text-on-surface-variant font-label-md text-label-md hover:text-primary hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="bar_chart">bar_chart</span>
+                Analytics
+            </a>
+</nav>
+<div class="px-4 mt-auto space-y-4">
+<div class="p-4 bg-primary text-on-primary rounded-xl shadow-lg shadow-primary/20">
+<p class="text-label-sm font-bold opacity-80 mb-2">PRO PLAN</p>
+<p class="text-body-sm font-medium mb-3">Scale your reach with 10k monthly leads.</p>
+<button class="w-full bg-white text-primary py-2 rounded-lg font-bold text-label-md hover:bg-surface-container transition-colors active:scale-95">Upgrade Plan</button>
+</div>
+<div class="pt-4 border-t border-outline-variant space-y-1">
+<a class="group flex items-center px-4 py-2 text-on-surface-variant font-label-md text-label-md hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="help">help</span>
+                    Help Center
+                </a>
+<a class="group flex items-center px-4 py-2 text-on-surface-variant font-label-md text-label-md hover:text-error transition-all" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+                    Log Out
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-[260px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-margin-desktop w-full h-16 sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface rounded-full border-none focus:ring-2 focus:ring-primary/20 text-body-sm" placeholder="Quick find leads..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-full font-bold text-label-md shadow-sm hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                    Create Campaign
+                </button>
+<div class="flex items-center gap-3 pl-2">
+<img alt="User profile" class="w-8 h-8 rounded-full border-2 border-primary-container object-cover" data-alt="A professional headshot of a smiling young businessman with short dark hair, wearing a navy blue blazer over a crisp white shirt. The lighting is bright and clean, typical of high-end corporate photography, set against a soft, out-of-focus modern office background with blue and white tones matching the Nexora AI brand identity. The mood is confident and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDULU-3876fjUZ5WHRn_vwAYVg4vs6B4Ctng3faa5j8rOud11eS0jXTNoCKs7XsExiqtiFygzVga6kutcivAx2reZBkJ27GzryWdLHS62nQKeZv7X5J41_QPVjQEGJF5JxSl_VkYM_uMoyiioWKRf-hIZpK4Acumk7tmFnrXjN-TAtAojUJ4zwmJgnQ9u2fFSUfbMp-tkvqLzOvrrStTfZGa0GKVS9-nzH5z7eMlWwwtU81AXAxBGXRRb2iiO1EcbFEtgm4UTQdJ4ys"/>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-margin-desktop space-y-8">
+<!-- Page Header & Hero Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<nav class="flex items-center gap-2 text-label-sm text-on-surface-variant mb-2">
+<span>Nexora</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-bold">Lead Search</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Discover High-Intent Leads</h2>
+<p class="text-on-surface-variant mt-1">Search through our database of 250M+ verified global businesses.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-bold text-label-md hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="file_download">file_download</span>
+                        Export Leads
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-bold text-label-md hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="history">history</span>
+                        Recent Searches
+                    </button>
+</div>
+</div>
+<!-- Search Filters Area -->
+<section class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-6">
+<div class="col-span-1 md:col-span-2 lg:col-span-2">
+<label class="block text-label-sm font-bold text-on-surface-variant mb-2 uppercase tracking-wide">Category</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="category">category</span>
+<select class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary text-body-md transition-all appearance-none">
+<option>Software &amp; SaaS</option>
+<option>Marketing Agencies</option>
+<option>Real Estate</option>
+<option>Healthcare &amp; Biotech</option>
+<option>E-commerce Retail</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2 lg:col-span-2">
+<label class="block text-label-sm font-bold text-on-surface-variant mb-2 uppercase tracking-wide">Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="location_on">location_on</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary text-body-md transition-all" placeholder="City, State or Country" type="text" value="San Francisco, CA"/>
+</div>
+</div>
+<div class="col-span-1 flex items-end">
+<button class="w-full h-[50px] bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+                            Apply Filters
+                        </button>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant flex flex-wrap items-center gap-3">
+<span class="text-label-sm text-on-surface-variant font-bold">ADVANCED:</span>
+<button class="px-3 py-1.5 bg-secondary-container/10 text-primary border border-primary/20 rounded-full text-label-sm font-medium hover:bg-secondary-container/20 transition-all">Revenue: $1M - $10M</button>
+<button class="px-3 py-1.5 bg-secondary-container/10 text-primary border border-primary/20 rounded-full text-label-sm font-medium hover:bg-secondary-container/20 transition-all">Team: 11-50</button>
+<button class="px-3 py-1.5 bg-secondary-container/10 text-primary border border-primary/20 rounded-full text-label-sm font-medium hover:bg-secondary-container/20 transition-all">Tech Stack: AWS</button>
+<button class="px-3 py-1.5 text-on-surface-variant hover:text-primary text-label-sm font-bold flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="tune">tune</span>
+                        More Filters
+                    </button>
+</div>
+</section>
+<!-- Results Section Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Results</h3>
+<span class="px-3 py-1 bg-surface-container-high rounded-full text-label-sm font-bold text-on-surface-variant">1,248 companies found</span>
+</div>
+<div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span>Sort by:</span>
+<button class="font-bold text-primary flex items-center gap-1">
+                        Best Match <span class="material-symbols-outlined text-[16px]" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+<!-- Loading State Indicator (Hidden by default, shown for demo purpose in flow) -->
+<div class="hidden flex flex-col items-center justify-center py-20 animate-pulse" id="loading-state">
+<div class="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin mb-4"></div>
+<p class="text-on-surface-variant font-medium">Crunching intelligence from global sources...</p>
+</div>
+<!-- Results Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Lead Card 1 -->
+<div class="group bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 transition-all hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-xl overflow-hidden">
+<img alt="Company Logo" class="w-8 h-8 object-contain" data-alt="A minimalist tech company logo featuring abstract geometric shapes in shades of blue and slate gray. The logo is rendered with clean lines and sharp corners, set against a pristine white background. The visual style is modern, professional, and corporate, aligning with the Nexora AI aesthetic of precision intelligence. The lighting is flat and even, perfect for a high-quality dashboard asset." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYOB3WF4jRuRKD9kVNiO4iJXWjQWcyavfC0RE6SeGjxDFKVZwXaUrouMzKdQOyFvzIDDeENAgmVGWRoJaMTeMObkwJY2i-RCym1jeJ9HTtB70CuXdQBxedM2-cLF9Q5PF1vYVWLYt9KiU734oisQL07DWVw7OfnoRfXc88zCiAegKO_1jQv6ferFyNiy2-5aTWHce-nCTNasWzPukSpKVIQf5V5PP01oPpz0JA7pd3RlUzzF-UpQv_q39T4dj6c5jTz3EzeDP8A7Fk"/>
+</div>
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Vortex Digital</h4>
+<div class="flex items-center gap-1 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-yellow-500" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface">4.8</span>
+<span class="mx-1">•</span>
+<span>San Francisco, CA</span>
+</div>
+</div>
+</div>
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span>
+<span>contact@vortexdigital.ai</span>
+</div>
+<div class="flex items-center gap-3 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+<span>+1 (555) 012-3456</span>
+</div>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="px-2 py-1 bg-secondary-container/10 text-primary rounded-md text-[10px] font-black uppercase tracking-wider">Series B</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-primary rounded-md text-[10px] font-black uppercase tracking-wider">SaaS</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-primary rounded-md text-[10px] font-black uppercase tracking-wider">Growth</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-2.5 bg-primary text-on-primary rounded-xl text-label-md font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_circle">add_circle</span>
+                            Add to Campaign
+                        </button>
+<button class="py-2.5 border border-outline-variant text-on-surface font-bold rounded-xl text-label-md hover:bg-surface-container transition-all">
+                            View Details
+                        </button>
+</div>
+</div>
+<!-- Lead Card 2 -->
+<div class="group bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 transition-all hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-xl overflow-hidden">
+<img alt="Company Logo" class="w-8 h-8 object-contain" data-alt="A sophisticated brand mark for a modern design studio, showcasing a minimalist 'S' shape formed by sleek, intertwined charcoal and cobalt blue lines. The design is clean and airy, set on a white canvas to emphasize the premium corporate aesthetic. The lighting is bright and directional, creating a sharp, crisp appearance that conveys high-end quality and professional expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFyBwQGPRQVfQDbkVo64BkUjzAFBX-VhZEeft6G5bjtkzRh37FHG00IQGdIld9WC3iiNt-9qCzzeSIpwzojVxWWzpkU_SX2wFLEDYjKs_03RBChTCqwNSX-vWTZgd_mTJbAIE7gYOWXYWZAAji0TvpmoSuMNGpFsMW9seDyyg_WLRQ6kOuhRZf--6uWDM4w-Y_f38JgKUMpJ88GETIxBn2kVCu_tzlEHMsikp9vlq8D7GDJzNRWt84l4hG2G1KpNa7CW5J1rrid-LL"/>
+</div>
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Stellar Labs</h4>
+<div class="flex items-center gap-1 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-yellow-500" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface">4.9</span>
+<span class="mx-1">•</span>
+<span>Palo Alto, CA</span>
+</div>
+</div>
+</div>
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span>
+<span>hello@stellarlabs.io</span>
+</div>
+<div class="flex items-center gap-3 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+<span>+1 (555) 987-6543</span>
+</div>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="px-2 py-1 bg-secondary-container/10 text-primary rounded-md text-[10px] font-black uppercase tracking-wider">Enterprise</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-primary rounded-md text-[10px] font-black uppercase tracking-wider">Security</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-primary rounded-md text-[10px] font-black uppercase tracking-wider">B2B</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-2.5 bg-primary text-on-primary rounded-xl text-label-md font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_circle">add_circle</span>
+                            Add to Campaign
+                        </button>
+<button class="py-2.5 border border-outline-variant text-on-surface font-bold rounded-xl text-label-md hover:bg-surface-container transition-all">
+                            View Details
+                        </button>
+</div>
+</div>
+<!-- Lead Card 3 -->
+<div class="group bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 transition-all hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-xl overflow-hidden">
+<img alt="Company Logo" class="w-8 h-8 object-contain" data-alt="A clean, bold typography-based logo for a data analytics company. The text is rendered in a heavy, sans-serif font with a vibrant blue accent on the initial letter. The composition is centered on a white background with ample negative space to create a sense of organized depth and professional minimalism. The overall look is high-performance, efficient, and sophisticated, perfectly suited for a sales growth tool." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt8KhOFamb3p0fI2yp0xxsJGxLNErJwlg7Rdxz2CLRXblZJrmLYJaCldE5U6qM-TQ39JXsXrvZBmsUaGTbP_YUIHiMPa9VtI2udidpcXNa-gbPVrQSjB8BVCEeYjp280lRUg1wK1SwArnkVlN51AbwEtyqQHXap8HZe-lF_za-awMyGAwu13obsKDJRbU_pQk1q1ZXo92VMiO_sV1ZH2T-Kmn2w9xsN5RXTckGtMY3gOKUq4rn5KZ9sbxFXV5wLXyjBEYpmeKVJMOi"/>
+</div>
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">DataStream Inc.</h4>
+<div class="flex items-center gap-1 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-yellow-500" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface">4.7</span>
+<span class="mx-1">•</span>
+<span>Austin, TX</span>
+</div>
+</div>
+</div>
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span>
+<span>info@datastream.com</span>
+</div>
+<div class="flex items-center gap-3 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+<span>+1 (555) 456-7890</span>
+</div>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="px-2 py-1 bg-secondary-container/10 text-primary rounded-md text-[10px] font-black uppercase tracking-wider">Big Data</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-primary rounded-md text-[10px] font-black uppercase tracking-wider">Cloud</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-primary rounded-md text-[10px] font-black uppercase tracking-wider">Verified</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-2.5 bg-primary text-on-primary rounded-xl text-label-md font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_circle">add_circle</span>
+                            Add to Campaign
+                        </button>
+<button class="py-2.5 border border-outline-variant text-on-surface font-bold rounded-xl text-label-md hover:bg-surface-container transition-all">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between pt-8 border-t border-outline-variant">
+<p class="text-body-sm text-on-surface-variant">Showing 1-12 of 1,248 leads</p>
+<div class="flex items-center gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container transition-all disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-10 h-10 bg-primary text-on-primary font-bold rounded-lg transition-all">1</button>
+<button class="w-10 h-10 hover:bg-surface-container text-on-surface-variant font-bold rounded-lg transition-all">2</button>
+<button class="w-10 h-10 hover:bg-surface-container text-on-surface-variant font-bold rounded-lg transition-all">3</button>
+<span class="px-2">...</span>
+<button class="w-10 h-10 hover:bg-surface-container text-on-surface-variant font-bold rounded-lg transition-all">104</button>
+</div>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-around px-2 z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="text-[10px] font-bold">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="text-[10px] font-bold">Campaigns</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="text-[10px] font-bold">AI Editor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+</body></html>
